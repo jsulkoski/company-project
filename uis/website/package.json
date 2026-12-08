@@ -5,7 +5,11 @@
   "private": true,
   "scripts": {
     "dev": "npx serve . --listen 8080 --cors",
-    "start": "npx serve . --listen 8080 --cors"
+    "start": "npx serve . --listen 8080 --cors",
+    "email:test": "node --env-file=../../.env scripts/send-test-email.mjs"
+  },
+  "dependencies": {
+    "resend": "^4.8.0"
   },
   "devDependencies": {
     "playwright": "^1.63.0",

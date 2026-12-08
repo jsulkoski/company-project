@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forgot password | Nexova</title>
+  <link rel="stylesheet" href="../auth.css">
+</head>
+<body>
+  <main class="auth-card">
+    <h1>Forgot your password?</h1>
+    <p class="intro">Enter your account email and, if it is registered, we’ll send you a reset link.</p>
+    <form data-auth-form="forgot">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button type="submit">Send reset link</button>
+    </form>
+    <p id="form-message" class="message" role="status" aria-live="polite" hidden></p>
+    <div class="links"><a href="../login/">Back to sign in</a></div>
+  </main>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

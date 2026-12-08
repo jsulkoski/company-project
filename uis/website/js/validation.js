@@ -19,6 +19,9 @@
   if (!form) return;
 
   var successMessage = document.getElementById('success-message');
+  var submissionError = document.getElementById('submission-error');
+  var submitButton = document.getElementById('submit-btn');
+  var applicationApiUrl = window.NEXOVA_API_URL || 'http://127.0.0.1:8000';
 
   /* ── Helper functions ──────────────────────────────────────────── */
 
@@ -284,7 +287,7 @@
 
   /* ── Form submission handler ───────────────────────────────────── */
 
-  form.addEventListener('submit', function (event) {
+  form.addEventListener('submit', async function (event) {
     event.preventDefault();
 
     var isValid = validateAll();
@@ -308,11 +311,59 @@
       return;
     }
 
-    // All valid — show success message
-    form.classList.add('hidden');
-    successMessage.classList.remove('hidden');
-    successMessage.focus();
-    successMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (submissionError) submissionError.classList.add('hidden');
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Submitting…';
+    }
+
+    var sourceData = new FormData(form);
+    var formData = new FormData();
+    var fields = {
+      first_name: 'first-name',
+      last_name: 'last-name',
+      email: 'email',
+      phone: 'phone',
+      current_position: 'current-position',
+      years_experience: 'years-experience',
+      industry: 'industry',
+      position_type: 'position-type',
+      english_level: 'english-level',
+      referral_source: 'referral-source',
+      comments: 'comments'
+    };
+    Object.keys(fields).forEach(function (key) {
+      formData.append(key, String(sourceData.get(fields[key]) || '').trim());
+    });
+    formData.append('cv_upload', sourceData.get('cv-upload'));
+
+    try {
+      var response = await fetch(applicationApiUrl + '/applications', {
+        method: 'POST',
+        body: formData
+      });
+      if (!response.ok) {
+        var responseBody = await response.json().catch(function () { return {}; });
+        throw new Error(responseBody.detail || 'Application delivery failed');
+      }
+
+      form.classList.add('hidden');
+      successMessage.classList.remove('hidden');
+      successMessage.focus();
+      successMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (error) {
+      console.error('Application submission failed:', error);
+      if (submissionError) {
+        submissionError.classList.remove('hidden');
+        submissionError.focus();
+        submissionError.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit Application';
+      }
+    }
   });
 
   /* ── Clear / Reset handler ─────────────────────────────────────── */

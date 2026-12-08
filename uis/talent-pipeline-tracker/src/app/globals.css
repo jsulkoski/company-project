@@ -116,6 +116,11 @@ textarea.control { min-height: 94px; padding: 12px; resize: vertical; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
 .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .form-hint { color: var(--muted); font-size: 12px; }
+.account-nav { display: flex; width: min(1180px, calc(100% - 48px)); justify-content: flex-end; gap: 16px; margin: 16px auto -18px; }
+.account-nav-link { border: 0; padding: 5px 0; color: var(--teal); background: transparent; font-size: 13px; font-weight: 700; }
+.account-nav-link:hover { color: var(--teal-dark); text-decoration: underline; }
+.account-nav-button { font: inherit; cursor: pointer; }
+input[aria-invalid="true"] { border-color: var(--danger); }
 
 @media (max-width: 760px) {
   .page-shell { width: min(100% - 30px, 600px); padding-top: 20px; }
